@@ -23,10 +23,11 @@ run('node node_modules/electron/install.js')
 run('node .electron-vue/init.js')
 run('curl.exe -fLsS --retry 3 -o sqlite.tgz https://github.com/TryGhost/node-sqlite3/releases/download/v5.1.7/sqlite3-v5.1.7-napi-v3-win32-x64.tar.gz')
 run('tar -xzf sqlite.tgz -C node_modules/sqlite3')
+process.env.GYP_DEFINES='openssl_fips=""'
 process.env.CL='/DNAPI_VERSION=3 /D_WIN32_WINNT=0x0601'
-run('node ../node-gyp/bin/node-gyp.js rebuild --target=4.2.12 --dist-url=https://artifacts.electronjs.org/headers/dist --arch=x64','node_modules/node-escpos-win')
+run('node ../node-gyp/bin/node-gyp.js rebuild --target=4.2.12 --dist-url=https://artifacts.electronjs.org/headers/dist --arch=x64 -- -Dopenssl_fips=','node_modules/node-escpos-win')
 delete process.env.CL
-run('node ../../node-gyp/bin/node-gyp.js rebuild --target=4.2.12 --dist-url=https://artifacts.electronjs.org/headers/dist --arch=x64','node_modules/@serialport/bindings')
+run('node ../../node-gyp/bin/node-gyp.js rebuild --target=4.2.12 --dist-url=https://artifacts.electronjs.org/headers/dist --arch=x64 -- -Dopenssl_fips=','node_modules/@serialport/bindings')
 const smoke = "require('sqlite3');require('node-escpos-win');require('serialport');require('sequelize');console.log(process.versions)"
 fs.writeFileSync('smoke.js',smoke)
 process.env.ELECTRON_RUN_AS_NODE='1'
